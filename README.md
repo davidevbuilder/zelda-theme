@@ -2,7 +2,7 @@
 
 Launcher para Android com tema de ruínas antigas e tecnologia rúnica. Feito para o Redmi 12C (Android 13); exige Android 11 ou superior. Sem root, sem anúncios, sem bibliotecas externas e sem internet.
 
-> **Estado:** o APK ainda não foi compilado nem testado em aparelho. Foram testados no computador apenas o desenho das paisagens, molduras, símbolos e widgets, a lógica de calendário/atalhos (4 testes) e a consistência dos arquivos XML.
+> **Estado:** o APK é compilado pelo GitHub Actions e publicado em **Releases**, mas ainda não foi testado em aparelho. Foram testados no computador apenas o desenho das paisagens, molduras, símbolos e widgets, a lógica de calendário/atalhos (4 testes) e a consistência dos arquivos XML.
 
 ## Gerar o APK
 
