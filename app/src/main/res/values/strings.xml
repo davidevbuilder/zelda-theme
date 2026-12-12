@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Relíquia Launcher</string>
+    <string name="settings">Ajustes</string>
+    <string name="widget_clock">Relógio rúnico</string>
+    <string name="widget_calendar">Calendário rúnico</string>
+    <string name="widget_battery">Bateria rúnica</string>
+</resources>
