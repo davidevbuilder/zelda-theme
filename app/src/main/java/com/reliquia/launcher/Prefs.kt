@@ -33,6 +33,9 @@ class Prefs(context: Context) {
     var photoUri: String?
         get() = sp.getString("photo", null)
         set(v) = edit { putString("photo", v) }
+    var font: FontChoice
+        get() = FontChoice.from(sp.getString("font", null))
+        set(v) = edit { putString("font", v.name) }
     var columns: Int
         get() = sp.getInt("columns", 4)
         set(v) = edit { putInt("columns", v) }

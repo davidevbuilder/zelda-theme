@@ -53,3 +53,6 @@ A MIUI costuma desativar os gestos de tela cheia com launchers de terceiros e vo
 - `HomeActivity`, `AppDrawer`, `RuneMenu`, `SettingsActivity` telas
 - `Apps.kt` lista de apps e geração de ícones; `widgets/` widgets do sistema
 - `app/debug.keystore` chave de teste (senha `android`); não use para publicar
+
+## Créditos
+Fonte [Cinzel](https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1 (`app/src/main/assets/Cinzel-OFL.txt`).

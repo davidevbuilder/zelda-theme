@@ -70,6 +70,7 @@ class RuneMenu(
         title.letterSpacing = 0.2f
         column.addView(title)
         val clock = TextClock(context)
+        clock.typeface = Fonts.text(context)
         clock.format24Hour = "EEE, d MMM • HH:mm"
         clock.format12Hour = "EEE, d MMM • h:mm a"
         clock.setTextColor(Colors.rgb(0x9FC3CC))

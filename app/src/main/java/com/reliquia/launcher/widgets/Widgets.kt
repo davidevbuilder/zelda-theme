@@ -27,7 +27,7 @@ object Widgets {
     private fun push(context: Context, ids: IntArray, description: String, art: (Painter) -> Unit) {
         if (ids.isEmpty()) return
         val bitmap = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
-        art(CanvasPainter(Canvas(bitmap)))
+        art(CanvasPainter(Canvas(bitmap), context))
         val views = RemoteViews(context.packageName, R.layout.widget_image)
         views.setImageViewBitmap(R.id.widget_picture, bitmap)
         views.setContentDescription(R.id.widget_picture, description)

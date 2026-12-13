@@ -46,6 +46,6 @@ object WidgetArt {
         p.arc(c, c, c * .8f, size * .07f, 0f, 360f, Colors.alpha(ink, 40))
         p.arc(c, c, c * .8f, size * .07f, -90f, 360f * level.coerceIn(0, 100) / 100f, color)
         p.text("$level%", c, c + size * .07f, size * .22f, ink, true)
-        p.text(if (charging) "carregando" else "bateria", c, c + size * .24f, size * .10f, Colors.alpha(ink, 160), false)
+        p.text(if (charging) "carregando" else "bateria", c, c + size * .22f, size * .072f, Colors.alpha(ink, 160), false)
     }
 }

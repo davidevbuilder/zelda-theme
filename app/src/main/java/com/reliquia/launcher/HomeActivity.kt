@@ -210,6 +210,7 @@ class HomeActivity : Activity() {
 
     private fun redraw() {
         drawnRevision = prefs.revision
+        activateButton.typeface = Fonts.title(this)
         drawnDay = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         repository.clearIcons()
         fireflies.tint = prefs.accent
@@ -233,7 +234,8 @@ class HomeActivity : Activity() {
         val time = TextClock(this)
         time.format24Hour = "HH:mm"
         time.format12Hour = "h:mm"
-        time.textSize = 56f
+        time.textSize = 52f
+        time.typeface = Fonts.title(this)
         time.setTextColor(Colors.rgb(0xFFFFFF))
         time.setShadowLayer(18f, 0f, 0f, accent)
         clockBox.addView(time, LinearLayout.LayoutParams(-2, -2))
@@ -241,6 +243,7 @@ class HomeActivity : Activity() {
         date.format24Hour = "EEEE, d 'de' MMMM"
         date.format12Hour = "EEEE, d 'de' MMMM"
         date.textSize = 14f
+        date.typeface = Fonts.text(this)
         date.setTextColor(Colors.rgb(0xFFFFFF))
         date.setShadowLayer(6f, 0f, 1f, Colors.rgb(0x000000))
         clockBox.addView(date, LinearLayout.LayoutParams(-2, -2))

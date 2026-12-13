@@ -10,7 +10,7 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import com.reliquia.launcher.core.Painter
 
-class CanvasPainter(private val canvas: Canvas) : Painter {
+class CanvasPainter(private val canvas: Canvas, private val fontContext: android.content.Context? = null) : Painter {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
     private fun fill(color: Int): Paint = paint.apply {
@@ -79,7 +79,12 @@ class CanvasPainter(private val canvas: Canvas) : Painter {
         val p = fill(color)
         p.textSize = size
         p.textAlign = Paint.Align.CENTER
-        p.typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        val context = fontContext
+        p.typeface = when {
+            context == null -> if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+            bold -> Fonts.title(context)
+            else -> Fonts.text(context)
+        }
         canvas.drawText(value, cx, y, p)
     }
 }

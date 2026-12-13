@@ -74,6 +74,7 @@ class AppDrawer(
     fun refresh() {
         val prefs = Prefs(context)
         grid.numColumns = prefs.columns
+        search.typeface = Fonts.text(context)
         search.background = context.panel(Colors.rgb(0x0E2330), prefs.accent, 24)
         filter()
     }

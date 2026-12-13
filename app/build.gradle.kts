@@ -11,8 +11,8 @@ android {
         applicationId = "com.reliquia.launcher"
         minSdk = 30
         targetSdk = 33
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // Chave de depuração fixa: permite atualizar o APK sem desinstalar. Não use para publicar.

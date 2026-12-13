@@ -21,6 +21,7 @@ fun Context.label(text: String, sp: Float, color: Int = Colors.rgb(0xEAF6F8)): T
     val view = TextView(this)
     view.text = text
     view.textSize = sp
+    view.typeface = if (sp >= 18f) Fonts.title(this) else Fonts.text(this)
     view.setTextColor(color)
     return view
 }
@@ -36,7 +37,7 @@ fun Context.panel(fill: Int, stroke: Int, radiusDp: Int): GradientDrawable {
 /** View que desenha a arte do núcleo (widgets, miniaturas). */
 class ArtView(context: Context, private val art: (Painter, Float, Float) -> Unit) : View(context) {
     override fun onDraw(canvas: Canvas) {
-        art(CanvasPainter(canvas), width.toFloat(), height.toFloat())
+        art(CanvasPainter(canvas, context), width.toFloat(), height.toFloat())
     }
 }
 

@@ -70,7 +70,7 @@ class WelcomeView(
 
         val activate = context.label("Definir como principal", 18f, Colors.rgb(0x06141C))
         activate.gravity = Gravity.CENTER
-        activate.typeface = android.graphics.Typeface.DEFAULT_BOLD
+        activate.typeface = Fonts.title(context)
         activate.background = context.panel(accent, Colors.rgb(0xFFFFFF), 30)
         activate.setOnClickListener { onActivate() }
         activate.pressEffect(animated)

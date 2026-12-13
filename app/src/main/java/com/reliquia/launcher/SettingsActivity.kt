@@ -70,6 +70,7 @@ class SettingsActivity : Activity() {
         val view = Button(this)
         view.text = text
         view.isAllCaps = false
+        view.typeface = Fonts.text(this)
         view.setTextColor(Colors.rgb(0xEAF6F8))
         view.background = panel(Colors.rgb(0x10293A), prefs.accent, 14)
         view.setOnClickListener { action() }
@@ -83,6 +84,7 @@ class SettingsActivity : Activity() {
         view.text = text
         view.isChecked = value
         view.textSize = 15f
+        view.typeface = Fonts.text(this)
         view.setTextColor(Colors.rgb(0xEAF6F8))
         view.setPadding(0, dp(10), 0, dp(10))
         view.setOnCheckedChangeListener { _, checked -> set(checked) }
@@ -166,7 +168,20 @@ class SettingsActivity : Activity() {
             card(art, 80, 178, scene.label, selected) { prefs.wallpaper = scene; rebuild() }
         })
         button("Usar uma foto da galeria") { pickPhoto() }
-        button("Aplicar no sistema (início e bloqueio)") { applyWallpaper() }
+        button("Aplicar na tela de bloqueio") {
+            applyWallpaper(WallpaperManager.FLAG_LOCK, "Aplicado na tela de bloqueio")
+        }
+        button("Aplicar no início e no bloqueio") {
+            applyWallpaper(WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK, "Papel de parede aplicado")
+        }
+
+        heading("font", "Fonte das letras")
+        FontChoice.entries.forEach { choice ->
+            button(if (prefs.font == choice) "✓ ${choice.label}" else choice.label) {
+                prefs.font = choice
+                rebuild()
+            }
+        }
 
         heading("colors", "Cor de destaque")
         strip(Colors.accents.map { (name, color) ->
@@ -255,7 +270,7 @@ class SettingsActivity : Activity() {
         }
     }
 
-    private fun applyWallpaper() {
+    private fun applyWallpaper(target: Int, success: String) {
         val bounds = windowManager.maximumWindowMetrics.bounds
         val context = applicationContext
         toast("Aplicando…")
@@ -263,12 +278,12 @@ class SettingsActivity : Activity() {
             val ok = try {
                 val bitmap = Scenery.render(context, bounds.width(), bounds.height())
                 WallpaperManager.getInstance(context).setBitmap(
-                    bitmap, null, true, WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK)
+                    bitmap, null, true, target)
                 true
             } catch (e: Exception) {
                 false
             }
-            runOnUiThread { toast(if (ok) "Papel de parede aplicado" else "O sistema não permitiu a troca") }
+            runOnUiThread { toast(if (ok) success else "O sistema não permitiu a troca") }
         }.start()
     }
 

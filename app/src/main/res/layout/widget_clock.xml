@@ -10,6 +10,7 @@
         android:layout_height="wrap_content"
         android:format12Hour="h:mm"
         android:format24Hour="HH:mm"
+        android:fontFamily="serif"
         android:textColor="#FF45E0E8"
         android:textSize="48sp" />
     <TextClock
@@ -17,6 +18,7 @@
         android:layout_height="wrap_content"
         android:format12Hour="EEEE, d 'de' MMMM"
         android:format24Hour="EEEE, d 'de' MMMM"
+        android:fontFamily="serif"
         android:textColor="#FFEAF6F8"
         android:textSize="14sp" />
 </LinearLayout>
