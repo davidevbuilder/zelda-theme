@@ -15,6 +15,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextClock
+import android.widget.TextView
 import android.widget.Toast
 import com.reliquia.launcher.core.Colors
 import com.reliquia.launcher.core.Glyph
@@ -36,6 +37,9 @@ class HomeActivity : Activity() {
     private lateinit var dock: LinearLayout
     private lateinit var drawer: AppDrawer
     private lateinit var menu: RuneMenu
+    private lateinit var welcome: WelcomeView
+    private lateinit var activateButton: TextView
+    private var welcomeSkipped = false
 
     private var drawnRevision = -1
     private var drawnDay = -1
@@ -73,6 +77,13 @@ class HomeActivity : Activity() {
 
         content = LinearLayout(this)
         content.orientation = LinearLayout.VERTICAL
+        activateButton = label("Definir como principal", 15f, Colors.rgb(0x06141C))
+        activateButton.gravity = Gravity.CENTER
+        activateButton.setOnClickListener { DefaultHome.request(this) }
+        activateButton.visibility = View.GONE
+        val activateParams = LinearLayout.LayoutParams(-1, dp(44))
+        activateParams.setMargins(dp(24), 0, dp(24), dp(4))
+        content.addView(activateButton, activateParams)
         widgets = LinearLayout(this)
         widgets.orientation = LinearLayout.VERTICAL
         content.addView(widgets, LinearLayout.LayoutParams(-1, -2))
@@ -99,6 +110,12 @@ class HomeActivity : Activity() {
             onClose = { closeOverlays() })
         menu.visibility = View.GONE
         root.addView(menu, FrameLayout.LayoutParams(-1, -1))
+
+        welcome = WelcomeView(this,
+            onActivate = { DefaultHome.request(this) },
+            onSkip = { welcomeSkipped = true; updateActivation() })
+        welcome.visibility = View.GONE
+        root.addView(welcome, FrameLayout.LayoutParams(-1, -1))
 
         root.onSwipeUp = { if (!overlayOpen()) openDrawer() }
         root.onSwipeDown = { if (!overlayOpen()) openMenu() }
@@ -134,7 +151,28 @@ class HomeActivity : Activity() {
         super.onResume()
         val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         if (prefs.revision != drawnRevision || day != drawnDay) redraw()
+        updateActivation()
+    }
+
+    /** Mostra a tela de boas-vindas ou o botão enquanto o launcher não for o principal. */
+    private fun updateActivation() {
+        val isDefault = DefaultHome.isDefault(this)
+        activateButton.background = panel(prefs.accent, Colors.rgb(0xFFFFFF), 22)
+        activateButton.visibility = if (isDefault) View.GONE else View.VISIBLE
+        if (isDefault || welcomeSkipped) welcome.visibility = View.GONE
+        else if (welcome.visibility != View.VISIBLE) {
+            // Espera o primeiro layout para conhecer as margens das barras do sistema.
+            welcome.visibility = View.VISIBLE
+            welcome.post { welcome.show(prefs.accent, prefs.animations, topInset, bottomInset) }
+        }
         fireflies.running = prefs.particles && prefs.animations && !overlayOpen()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == DefaultHome.REQUEST && resultCode != RESULT_OK) DefaultHome.openSettings(this)
     }
 
     override fun onPause() {
@@ -156,7 +194,8 @@ class HomeActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (overlayOpen()) closeOverlays() else if (moving >= 0) { moving = -1; drawPages() }
+        if (welcome.visibility == View.VISIBLE) { welcomeSkipped = true; updateActivation() }
+        else if (overlayOpen()) closeOverlays() else if (moving >= 0) { moving = -1; drawPages() }
     }
 
     private fun onAppsChanged() {
@@ -331,7 +370,8 @@ class HomeActivity : Activity() {
 
     private fun open(app: AppEntry, from: View) = repository.launch(app, from, prefs.animations)
 
-    private fun overlayOpen() = drawer.visibility == View.VISIBLE || menu.visibility == View.VISIBLE
+    private fun overlayOpen() =
+        drawer.visibility == View.VISIBLE || menu.visibility == View.VISIBLE || welcome.visibility == View.VISIBLE
 
     private fun openDrawer() {
         fireflies.running = false
